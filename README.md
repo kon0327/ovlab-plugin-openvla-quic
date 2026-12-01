@@ -7,7 +7,7 @@ QuIC multiplicative-adapter inference and QuIC training. Dense inference and tra
 ```bash
 ovlab plugin register /path/to/openvla-quic
 ovlab plugin sync openvla-quic
-ovlab plugin check openvla-quic-peft
+ovlab plugin check openvla-quic
 ```
 
 `extension.json` declares pinned upstream source commits, model capabilities,
@@ -46,8 +46,8 @@ copy of the policy config.
 ## Build and validation
 
 ```bash
-ovlab plugin build quic-peft --dry-run
-ovlab plugin build quic-peft
+ovlab plugin build openvla-quic --dry-run
+ovlab plugin build openvla-quic
 ```
 
 Builds acquire registered sources in isolation and need no mutable `external/`
@@ -83,3 +83,6 @@ Build the distributable assets with
 The project manifest, default configs, examples, locks and recipes are included.
 OVLAB SDK usage and full acceptance workflow are documented in
 [OVLAB's developer guide](https://github.com/kon0327/ovlab/blob/feat/external-plugin-projects/docs/POLICY_PLUGINS.md).
+
+Run standalone packaging checks with `python -m pytest tests -q` (pytest, pip,
+setuptools and wheel required; model runtimes and weights are not needed).
