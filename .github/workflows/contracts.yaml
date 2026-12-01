@@ -1,0 +1,36 @@
+name: CPU extension contracts
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: kon0327/ovlab
+          ref: 7b12fa1cafd57a8ab35c2af87d3200260e4928c6
+          path: ovlab-sdk
+          persist-credentials: false
+      - name: Install pinned CPU gate dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r ovlab-sdk/deploy/locks/extension-ci.requirements.txt
+      - name: Validate installed wheel and SDK controls
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OMP_NUM_THREADS: '1'
+        run: .venv/bin/python ovlab-sdk/deploy/scripts/check-extension-project.py "$PWD/project"
+      - name: Project tests
+        run: |
+          if [ -d project/tests ]; then
+            .venv/bin/python -m pytest project/tests -q -p no:cacheprovider
+          fi
