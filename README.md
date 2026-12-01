@@ -6,20 +6,19 @@ QuIC multiplicative-adapter inference and QuIC training. Dense inference and tra
 
 ```bash
 ovlab plugin register /path/to/openvla-quic
-ovlab plugin inspect quic-peft
+ovlab plugin sync openvla-quic
+ovlab plugin check openvla-quic-peft
 ```
 
-`plugin.json` declares pinned upstream source commits, model capabilities,
+`extension.json` declares pinned upstream source commits, model capabilities,
 build roles, checkpoint catalogs and optional training hooks. This project can
 be registered independently; it does not require another model plugin.
 
-Shared Python primitives live in the **ovlab-openvla-support** distribution.
-The manifest explicitly declares it as the `openvla-support` source and each
-build includes and installs it. The checked-in registration uses the local
-`../_shared/openvla-support` development project. For an independently published
-Git plugin, replace this source with a Git URL and full immutable commit; an
-external local sibling is intentionally rejected for remote registrations.
-Host configuration bundles freeze the declared control source for isolated use.
+Shared Python primitives are the explicit **ovlab-openvla-support==0.2.0**
+distribution. `extension.json` binds its Git repository to immutable commit
+`9031e7827d97fccd1f0181cecd85a48c46b950de` and lists it in `control_sources` and every relevant build.
+Host bundles freeze this source; images install it before this plugin. No sibling
+checkout is required. Upstream model code has its own independent source pin.
 
 ## Configuration categories
 
@@ -55,3 +54,32 @@ Builds acquire registered sources in isolation and need no mutable `external/`
 checkout. Model-specific Docker recipes and dependency locks belong to this
 project. Python packaging includes its manifest, defaults, examples, recipes,
 locks and control sources; it does not include another model's integration.
+
+## Independent Git registration
+
+```bash
+ovlab plugin register https://github.com/kon0327/ovlab-plugin-openvla-quic.git --commit FULL_40_CHARACTER_COMMIT
+ovlab plugin sync openvla-quic
+ovlab plugin check openvla-quic
+ovlab plugin build openvla-quic
+```
+
+Replace the commit with the exact revision you reviewed. Registration alone does
+not install model dependencies or acquire checkpoint weights. For local work,
+register this directory instead; user extensions explicitly inherit `plugin://`
+references and are selected by an experiment or build profile.
+
+Docker recipes run through OVLAB's generic staged context: `code/` supplies the
+SDKs, `deploy/` supplies common installation helpers/configuration, and declared
+project sources appear below `external/extensions/openvla-quic/`. This context is
+assembled in isolation, not read from a developer's mutable `external/`.
+Control imports must stay lightweight; runtime dependencies belong in locks and
+recipes. Keep capabilities, compatible interfaces, quantization modes and train
+hooks in `extension.json` consistent with actual implementation. LoRA is an
+adapter selection within OpenVLA, not another registered plugin.
+
+Build the distributable assets with
+`python -m pip wheel --no-deps --no-build-isolation . -w dist`.
+The project manifest, default configs, examples, locks and recipes are included.
+OVLAB SDK usage and full acceptance workflow are documented in
+[OVLAB's developer guide](https://github.com/kon0327/ovlab/blob/feat/external-plugin-projects/DEVELOPMENT.md).

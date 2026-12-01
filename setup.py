@@ -5,7 +5,7 @@ from setuptools import setup
 
 
 ROOT = Path(__file__).parent
-assets = [ROOT / name for name in ("plugin.json", "README.md", "pyproject.toml", "setup.py", "MANIFEST.in")]
+assets = [ROOT / name for name in ("extension.json", "README.md", "pyproject.toml", "setup.py", "MANIFEST.in")]
 for directory in ("configs", "examples", "docker", "locks", "scripts", "src"):
     for path in (ROOT / directory).rglob("*"):
         relative = path.relative_to(ROOT)

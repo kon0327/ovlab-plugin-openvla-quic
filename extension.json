@@ -17,8 +17,9 @@
       "path": "external/quic-peft-vla"
     },
     "openvla-support": {
-      "kind": "local",
-      "path": "../_shared/openvla-support"
+      "kind": "git",
+      "url": "https://github.com/kon0327/ovlab-openvla-support.git",
+      "commit": "9031e7827d97fccd1f0181cecd85a48c46b950de"
     }
   },
   "builds": {

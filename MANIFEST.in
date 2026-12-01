@@ -1,4 +1,4 @@
-include plugin.json
+include extension.json
 recursive-include configs *.yaml *.json
 recursive-include examples *.yaml
 recursive-include docker Dockerfile.*
