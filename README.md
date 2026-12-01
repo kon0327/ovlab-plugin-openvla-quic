@@ -82,4 +82,4 @@ Build the distributable assets with
 `python -m pip wheel --no-deps --no-build-isolation . -w dist`.
 The project manifest, default configs, examples, locks and recipes are included.
 OVLAB SDK usage and full acceptance workflow are documented in
-[OVLAB's developer guide](https://github.com/kon0327/ovlab/blob/feat/external-plugin-projects/DEVELOPMENT.md).
+[OVLAB's developer guide](https://github.com/kon0327/ovlab/blob/feat/external-plugin-projects/docs/POLICY_PLUGINS.md).
